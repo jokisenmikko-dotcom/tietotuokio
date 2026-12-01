@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fi" data-fontti="suuri">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Tietotuokio - editori</title>
+  <meta name="theme-color" content="#0f5c4c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tietotuokio">
+  <link rel="stylesheet" href="css/tyyli.css">
+</head>
+<body>
+  <div id="app">
+    <header class="alku-paat">
+      <p class="merkki">Omat kysymykset</p>
+      <h1>Tietotuokio - editori</h1>
+      <p class="alaotsikko">Kirjoita omia kysymyksiä tähän selaimeen. Ne yhdistetään peliin, eikä toimitettua kysymyspankkia muuteta.</p>
+    </header>
+
+    <p class="pieni-linkki-rivi"><a class="pieni-linkki" href="index.html">Takaisin peliin</a></p>
+
+    <fieldset>
+      <legend>Valmiit omat kysymykset</legend>
+      <p id="lista-tyhja" class="kentta-selite">Ei vielä omia kysymyksiä.</p>
+      <div id="editori-lista" class="editori-lista"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend id="lomake-otsikko">Uusi kysymys</legend>
+      <input type="hidden" id="ed-id">
+
+      <label class="kentta" for="ed-category">Aihe</label>
+      <select id="ed-category"></select>
+      <p class="kentta-selite">Jos aihe ei ole listassa, valitse Omat.</p>
+
+      <label class="kentta" for="ed-question">Kysymys</label>
+      <textarea id="ed-question" maxlength="400" placeholder="Kirjoita kysymys selkeästi."></textarea>
+
+      <p class="kentta">Neljä vaihtoehtoa, merkitse oikea</p>
+      <div class="vaihtoehto-rivi">
+        <input type="radio" name="ed-oikea" value="0" id="ed-o0" checked>
+        <input type="text" id="ed-opt0" maxlength="160" placeholder="Vaihtoehto A" aria-label="Vaihtoehto A">
+      </div>
+      <div class="vaihtoehto-rivi">
+        <input type="radio" name="ed-oikea" value="1" id="ed-o1">
+        <input type="text" id="ed-opt1" maxlength="160" placeholder="Vaihtoehto B" aria-label="Vaihtoehto B">
+      </div>
+      <div class="vaihtoehto-rivi">
+        <input type="radio" name="ed-oikea" value="2" id="ed-o2">
+        <input type="text" id="ed-opt2" maxlength="160" placeholder="Vaihtoehto C" aria-label="Vaihtoehto C">
+      </div>
+      <div class="vaihtoehto-rivi">
+        <input type="radio" name="ed-oikea" value="3" id="ed-o3">
+        <input type="text" id="ed-opt3" maxlength="160" placeholder="Vaihtoehto D" aria-label="Vaihtoehto D">
+      </div>
+
+      <label class="kentta" for="ed-hint">Vihje</label>
+      <input id="ed-hint" type="text" maxlength="240" placeholder="Lyhyt vihje apukeinoa varten">
+
+      <label class="kentta" for="ed-selitys">Selitys</label>
+      <textarea id="ed-selitys" maxlength="400" placeholder="Miksi vastaus on oikein?"></textarea>
+
+      <label class="kentta" for="ed-difficulty">Vaikeus (1 helppo, 3 vaikea)</label>
+      <select id="ed-difficulty">
+        <option value="1">1 – helppo</option>
+        <option value="2" selected>2 – keski</option>
+        <option value="3">3 – vaikea</option>
+      </select>
+
+      <div class="nappi-rivi">
+        <button type="button" id="ed-esikatselu" class="nappi-linkki">Esikatselu</button>
+        <button type="button" id="ed-tallenna" class="nappi-iso" style="margin-top:0">Tallenna kysymys</button>
+      </div>
+      <button type="button" id="ed-tyhjenna" class="nappi-linkki">Tyhjennä lomake</button>
+    </fieldset>
+
+    <div id="ed-preview" class="esikatselu piilossa">
+      <h2>Esikatselu</h2>
+      <p id="ed-preview-kat" class="merkki"></p>
+      <p id="ed-preview-q"></p>
+      <div id="ed-preview-opts" class="vastaukset"></div>
+      <p id="ed-preview-hint" class="vihje"></p>
+      <p id="ed-preview-sel" class="kentta-selite"></p>
+    </div>
+
+    <fieldset>
+      <legend>Tuonti ja vienti</legend>
+      <p class="kentta-selite">Vie JSON, jotta kysymykset voi myöhemmin yhdistää tiedostoon data/kysymykset.json. Tuo yhdistää omiin kysymyksiin tunnisteen (id) mukaan.</p>
+      <button type="button" id="ed-vie" class="nappi-iso">Lataa JSON</button>
+      <label class="kentta" for="ed-tuo">Tuo JSON-tiedosto</label>
+      <input id="ed-tuo" type="file" accept="application/json,.json">
+    </fieldset>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/tallennus.js"></script>
+  <script src="js/asetukset.js"></script>
+  <script src="js/editori.js"></script>
+  <script>
+    (function () {
+      if (!("serviceWorker" in navigator)) return;
+      var p = location.protocol;
+      if (p !== "http:" && p !== "https:") return; // file://: ei rekisteröidä
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW", e); });
+      });
+    })();
+  </script>
+</body>
+</html>
